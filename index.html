@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="African Artisan Accessories - Handmade beaded bags and waist beads crafted by artisans in Ghana. Premium African fashion accessories delivered across Europe.">
+    <title>African Artisan Accessories – Handmade Beaded Bags & Waist Beads</title>
+
+    <!-- Favicons -->
+    <link rel="shortcut icon" href="favon.png">
+    <link rel="apple-touch-icon" href=".png">
+
+    <!-- Fonts -->
+    <link href='https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap' rel='stylesheet'>
+    
+    <!-- Owl Carousel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #b76e22;
+            --dark-gold: #8a4c17;
+            --dark-brown: #2c1810;
+            --light-brown: #5d4a36;
+            --cream: #fef9f1;
+            --light-cream: #e8d5b7;
+            --white: #ffffff;
+            --black: #000000;
+            --gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--light-brown);
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles - FIXED: Start transparent, become solid on scroll */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0); /* Start transparent */
+            backdrop-filter: blur(0);
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(44, 24, 16, 0.15);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-dark {
+            display: none;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--dark-brown);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .main-nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover:after,
+        .main-nav a.active:after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            color: var(--dark-brown);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark-brown);
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* Hero Slider - FIXED: Remove top margin */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 0; /* Removed the 80px margin causing space */
+        }
+
+        .hero-slide {
+            position: relative;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slide-1 { background-image: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)), url('img/hero-beaded-bags.jpg'); }
+        .slide-2 { background-image: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)), url('img/hero-waist-beads.jpg'); }
+        .slide-3 { background-image: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)), url('img/hero-artisans.jpg'); }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--gold), var(--light-cream));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(183, 110, 34, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-brown);
+            transform: translateY(-2px);
+        }
+
+        /* Owl Carousel Custom */
+        .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .owl-prev, .owl-next {
+            width: 50px;
+            height: 50px;
+            background: rgba(183, 110, 34, 0.8) !important;
+            border-radius: 50% !important;
+            color: white !important;
+            font-size: 24px !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+        }
+
+        .owl-dots {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .owl-dot span {
+            background: rgba(255, 255, 255, 0.5) !important;
+            width: 12px !important;
+            height: 12px !important;
+            margin: 5px 7px !important;
+        }
+
+        .owl-dot.active span {
+            background: var(--gold) !important;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            color: var(--light-brown);
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(44, 24, 16, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-cream);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(44, 24, 16, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            color: var(--light-brown);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-cream);
+        }
+
+        .price-main {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .price-vat {
+            font-size: 12px;
+            color: var(--gray);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .add-to-cart {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .add-to-cart:hover {
+            background: var(--dark-gold);
+        }
+
+        /* Category Sections */
+        .category-section {
+            background: white;
+        }
+
+        .category-section.bgc-light {
+            background: var(--cream);
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .category-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .category-title {
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            margin-bottom: 10px;
+        }
+
+        .category-subtitle {
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .price-range {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Artisan Story */
+        .artisan-story {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artisan-story:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold), var(--dark-brown));
+        }
+
+        .artisan-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .artisan-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .artisan-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.2);
+        }
+
+        .artisan-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .value-icon {
+            color: var(--gold);
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        .value-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        /* Culture Section */
+        .culture-section {
+            background: var(--dark-brown);
+            color: white;
+            position: relative;
+        }
+
+        .culture-section h2,
+        .culture-section h3,
+        .culture-section .section-subtitle {
+            color: white;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .culture-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .culture-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .culture-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Shop CTA */
+        .shop-cta {
+            background: var(--dark-brown);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .shop-cta-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .shop-cta-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .shop-cta-text {
+            flex: 1;
+        }
+
+        .shop-cta-text h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section - UPDATED: Added image layout */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (min-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+
+        .contact-form-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-image-column {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.2);
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44, 24, 16, 0.8), transparent);
+            color: white;
+            padding: 40px 30px 30px;
+        }
+
+        .overlay-content {
+            text-align: center;
+        }
+
+        .overlay-content i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .overlay-content h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .overlay-content p {
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Hind', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(183, 110, 34, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(44, 24, 16, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Footer */
+        .main-footer {
+            position: relative;
+            background-image: url("img/bg/footerafrican.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+        }
+
+        .main-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(61, 43, 31, 0.85);
+            z-index: 0;
+        }
+
+        .main-footer .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .payment-method {
+            background: white;
+            color: var(--dark-brown);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main-nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 5px 20px rgba(44, 24, 16, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-slider {
+                height: 90vh;
+                min-height: 500px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .owl-nav {
+                display: none;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .shop-cta-content {
+                text-align: center;
+            }
+
+            .contact-image {
+                min-height: 300px;
+            }
+            
+            .contact-wrapper {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-slider {
+                height: 85vh;
+                min-height: 450px;
+            }
+
+            .hero-logo {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-tagline {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-brand {
+            text-align: center;
+        }
+
+        .loader-brand img {
+            height: 60px;
+            width: auto;
+            margin-bottom: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--light-cream);
+            border-top: 3px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-brand">
+            <img src="img/brand.png" alt="African Artisan Accessories">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="header-container">
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <img src="img/bg/afircanlogo (3).png" alt="African Artisan Accessories" class="logo-light">
+                <img src="img/bg/afircanlogo (3).png" alt="African Artisan Accessories" class="logo-dark">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#bags">Beaded Bags</a></li>
+                    <li><a href="#waist-beads">Waist Beads</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#culture">Culture</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="#" class="cart-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider owl-carousel owl-theme" id="home">
+        <!-- Slide 1 -->
+        <div class="hero-slide"
+            style="background-image: url('img/bg/heroaf1.jpg');
+                   background-size: cover;
+                   background-position: center;
+                   background-repeat: no-repeat;
+                   min-height: 100vh;
+                   position: relative;">
+
+            <div style="position:absolute; inset:0; background:rgba(0,0,0,0.55);"></div>
+
+            <div class="hero-content" style="position:relative; z-index:2; text-align:center; color:#fff;">
+                <h1 class="hero-logo">HAND-BEADED MASTERPIECES</h1>
+                <p class="hero-tagline">Authentic African Craftsmanship</p>
+                <p class="hero-description">
+                    Every bead is meticulously placed by hand, creating unique accessories that blend traditional techniques with contemporary style.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#bags" class="btn btn-primary">Beaded Bags</a>
+                    <a href="#waist-beads" class="btn btn-secondary">Waist Beads</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide"
+            style="background-image: url('img/bg/heroaf3.jpg');
+                   background-size: cover;
+                   background-position: center;
+                   background-repeat: no-repeat;
+                   min-height: 100vh;
+                   position: relative;">
+
+            <div style="position:absolute; inset:0; background:rgba(0,0,0,0.55);"></div>
+
+            <div class="hero-content" style="position:relative; z-index:2; text-align:center; color:#fff;">
+                <h1 class="hero-logo">ETHICALLY SOURCED</h1>
+                <p class="hero-tagline">Supporting Ghanaian Artisans</p>
+                <p class="hero-description">
+                    We work directly with skilled artisans, ensuring fair wages and preserving traditional craftsmanship for future generations.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#story" class="btn btn-primary">Our Story</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hand-Beaded Bags Collection -->
+        <section id="bags" class="category-section">
+            <div class="container">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h2 class="category-title">Hand-Beaded Bags</h2>
+                    <p class="category-subtitle">Each bag is a unique masterpiece, handcrafted with intricate beadwork that tells a story of African heritage.</p>
+                    <p class="price-range">Price Range: €89 – €149 (incl. 19% VAT)</p>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-1.jpg" alt="Golden Sun Beaded Bag">
+                            <span class="product-badge">Bestseller</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Golden Sun Beaded Bag</h3>
+                            <p class="product-description">Inspired by the African sun, this bag features golden beads with intricate patterns. Perfect for special occasions.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€129.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-2.jpg" alt="Adinkra Symbol Tote">
+                            <span class="product-badge">Traditional</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Adinkra Symbol Tote</h3>
+                            <p class="product-description">Features traditional Adinkra symbols representing wisdom, strength, and unity. Handwoven with care.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€149.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-3.jpg" alt="Rainbow Pattern Clutch">
+                            <span class="product-badge">New Arrival</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Rainbow Pattern Clutch</h3>
+                            <p class="product-description">Vibrant colors inspired by African textiles. Compact design with detailed beadwork.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€89.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-4.jpg" alt="Royal Blue Evening Bag">
+                            <span class="product-badge">Limited Edition</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Royal Blue Evening Bag</h3>
+                            <p class="product-description">Deep blue beads with silver accents. Elegant design for formal occasions.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€139.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 5 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-5.jpg" alt="Earth Tone Shoulder Bag">
+                            <span class="product-badge">Everyday Essential</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Earth Tone Shoulder Bag</h3>
+                            <p class="product-description">Natural earth tones with traditional patterns. Spacious and practical for daily use.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€119.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 6 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/bag-6.jpg" alt="Festival Beaded Crossbody">
+                            <span class="product-badge">Festival Favorite</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Festival Beaded Crossbody</h3>
+                            <p class="product-description">Colorful and playful design with secure closure. Perfect for festivals and casual outings.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€99.00</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- African Waist Beads Collection -->
+        <section id="waist-beads" class="category-section bgc-light">
+            <div class="container">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h2 class="category-title">African Waist Beads</h2>
+                    <p class="category-subtitle">Traditional waist beads symbolizing femininity, culture, and beauty. Each strand is carefully assembled with meaning.</p>
+                    <p class="price-range">Price Range: €12.99 – €24.99 (incl. 19% VAT)</p>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Waist Beads 1 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-1.jpg" alt="Protection Beads Set">
+                            <span class="product-badge">Protection</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Protection Beads Set</h3>
+                            <p class="product-description">Black and red beads for protection and strength. Traditional symbolism in modern design.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€19.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Waist Beads 2 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-2.jpg" alt="Fertility & Love Strand">
+                            <span class="product-badge">Love & Fertility</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Fertility & Love Strand</h3>
+                            <p class="product-description">Pink and green beads symbolizing love, fertility, and new beginnings.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€22.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Waist Beads 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-3.jpg" alt="Royal Gold Luxury Set">
+                            <span class="product-badge">Luxury</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Royal Gold Luxury Set</h3>
+                            <p class="product-description">Gold and crystal beads for special occasions. Elegant and meaningful.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€24.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Waist Beads 4 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-4.jpg" alt="Healing Energy Beads">
+                            <span class="product-badge">Healing Energy</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Healing Energy Beads</h3>
+                            <p class="product-description">Blue and white beads for healing, peace, and positive energy.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€17.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Waist Beads 5 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-5.jpg" alt="Rainbow Celebration Set">
+                            <span class="product-badge">Celebration</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Rainbow Celebration Set</h3>
+                            <p class="product-description">All colors of the rainbow for joy, celebration, and happiness.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€15.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Waist Beads 6 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/products/waist-6.jpg" alt="Wisdom & Knowledge Strand">
+                            <span class="product-badge">Wisdom</span>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Wisdom & Knowledge Strand</h3>
+                            <p class="product-description">Purple and silver beads representing wisdom, knowledge, and spiritual growth.</p>
+                            <div class="product-price">
+                                <div>
+                                    <div class="price-main">€21.99</div>
+                                    <span class="price-vat">incl. 19% VAT</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisan Story -->
+        <section id="story" class="artisan-story">
+            <div class="container">
+                <div class="artisan-content">
+                    <div class="artisan-image">
+                        <img src="img/bg/anotherhero.jpg" alt="Ghanaian Artisan at Work">
+                    </div>
+                    <div class="artisan-text">
+                        <h2>Our Artisan Story</h2>
+                        <p>Founded by Esther Mensah, African Artisan Accessories bridges the gap between traditional Ghanaian craftsmanship and contemporary European fashion.</p>
+                        <p>Every piece in our collection is handcrafted by skilled artisans in Ghana, using techniques passed down through generations. We work directly with these artisans, ensuring:</p>
+                        
+                        <div class="values-grid">
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h3>Fair Trade</h3>
+                                    <p>Direct partnerships ensuring fair wages and sustainable livelihoods</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h3>Sustainable</h3>
+                                    <p>Ethically sourced materials and environmentally conscious practices</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h3>Authentic</h3>
+                                    <p>Traditional techniques preserved and celebrated in each piece</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h3>Premium Quality</h3>
+                                    <p>Each item undergoes rigorous quality checks before shipping</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture & Tradition -->
+        <section id="culture" class="culture-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Culture & Tradition</h2>
+                    <p class="section-subtitle">Each piece carries deep cultural significance and traditional symbolism from West Africa.</p>
+                </div>
+                
+                <div class="culture-grid">
+                    <div class="culture-item">
+                        <div class="culture-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Adinkra Symbols</h3>
+                        <p>Traditional symbols from Ghana representing concepts like wisdom, strength, and unity. Each pattern tells a story.</p>
+                    </div>
+                    <div class="culture-item">
+                        <div class="culture-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <h3>Bead Symbolism</h3>
+                        <p>Colors and arrangements carry specific meanings - protection, love, fertility, healing, and spiritual growth.</p>
+                    </div>
+                    <div class="culture-item">
+                        <div class="culture-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Community Craft</h3>
+                        <p>Artisans often work in cooperative groups, preserving community bonds and sharing techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop CTA -->
+        <section id="shop" class="shop-cta">
+            <div class="container">
+                <div class="shop-cta-content">
+                    <div class="shop-cta-text">
+                        <h2>Ready to wear a piece of African heritage?</h2>
+                        <p>Each purchase supports traditional craftsmanship and provides fair income to Ghanaian artisans.</p>
+                    </div>
+                    <div class="shop-cta-button">
+                        <a href="#bags" class="btn btn-primary">Shop All Collections</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section - UPDATED: Added image beside form -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Connect With Us</h2>
+                    <p class="section-subtitle">Have questions about our products, artisans, or cultural significance? We'd love to share our passion with you.</p>
+                </div>
+                
+                <div class="contact-wrapper">
+                    <!-- Contact Form Column -->
+                    <div class="contact-form-column">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Image Column -->
+                    <div class="contact-image-column">
+                        <div class="contact-image">
+                            <img src="img/bg/conthero.jpg" alt="Ghanaian Artisan Creating Beaded Accessories">
+                            <div class="image-overlay">
+                                <div class="overlay-content">
+                                    <i class="fas fa-hands-helping"></i>
+                                    <h3>Direct From Artisans</h3>
+                                    <p>Each piece tells a story of tradition and craftsmanship</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Based in Germany</h3>
+                        <p>Serving all of Europe</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <h3>Prices include 19% VAT</h3>
+                        <p>All prices shown are final</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>EU-Wide Shipping</h3>
+                        <p>From Germany to your door</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>African Artisan Accessories</h3>
+                    <p>Bringing authentic, handmade African accessories to Europe. Each piece is crafted with tradition, care, and cultural pride.</p>
+                    <p><strong>VAT:</strong> All prices include 19% MwSt</p>
+                    <p><strong>Shipping:</strong> Germany & EU-wide</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#bags">Hand-Beaded Bags</a></li>
+                        <li><a href="#waist-beads">Waist Beads</a></li>
+                        <li><a href="#story">Our Story</a></li>
+                        <li><a href="#culture">Culture</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Payment Methods</h3>
+                    <div class="payment-methods">
+                        <span class="payment-method">PayPal</span>
+                        <span class="payment-method">VISA</span>
+                        <span class="payment-method">Klarna</span>
+                        <span class="payment-method">MasterCard</span>
+                    </div>
+                    <p style="margin-top: 20px;"><strong>Business Owner:</strong> Esther Mensah</p>
+                    <p><strong>Location:</strong> Germany</p>
+                    <p><strong>Email:</strong> contact@africanartisanaccessories.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 African Artisan Accessories. All rights reserved.</p>
+                <p>Handmade in Ghana • Delivered in Europe</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loader
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!mainNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+
+            // Header scroll effect - UPDATED for transparent header
+            const mainHeader = document.getElementById('mainHeader');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    mainHeader.classList.add('header-scrolled');
+                } else {
+                    mainHeader.classList.remove('header-scrolled');
+                }
+            });
+
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartCount = document.querySelector('.cart-count');
+            let cartItems = 0;
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    const productPrice = productCard.querySelector('.price-main').textContent;
+                    
+                    cartItems++;
+                    cartCount.textContent = cartItems;
+                    
+                    // Add animation to cart icon
+                    cartCount.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        cartCount.style.transform = 'scale(1)';
+                    }, 300);
+                    
+                    // Show notification
+                    showNotification(`Added ${productName} to cart! Price: ${productPrice}`);
+                });
+            });
+
+            // Show notification function
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: var(--gold);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 5px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    z-index: 1000;
+                    transform: translateY(100px);
+                    opacity: 0;
+                    transition: all 0.3s ease;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateY(0)';
+                    notification.style.opacity = '1';
+                }, 10);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateY(100px)';
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const name = formData.get('name') || this.querySelector('[type="text"]').value;
+                    const email = formData.get('email') || this.querySelector('[type="email"]').value;
+                    const message = formData.get('message') || this.querySelector('textarea').value;
+                    
+                    // In a real application, you would send this data to a server
+                    console.log('Form submitted:', { name, email, message });
+                    
+                    // Show success message
+                    showNotification('Thank you for your message! We will get back to you soon.');
+                    
+                    // Reset form
+                    this.reset();
+                });
+            }
+
+            // Initialize Owl Carousel
+            $('.hero-slider').owlCarousel({
+                items: 1,
+                loop: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                nav: true,
+                dots: true,
+                animateOut: 'fadeOut',
+                animateIn: 'fadeIn',
+                responsive: {
+                    0: {
+                        nav: false
+                    },
+                    768: {
+                        nav: true
+                    }
+                }
+            });
+
+            // Update active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            
+            function updateActiveNavLink() {
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    const navLink = document.querySelector(`a[href="#${sectionId}"]`);
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLink.classList.add('active');
+                    } else {
+                        navLink.classList.remove('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', updateActiveNavLink);
+            updateActiveNavLink(); // Initial call
+        });
+    </script>
+</body>
+</html>
